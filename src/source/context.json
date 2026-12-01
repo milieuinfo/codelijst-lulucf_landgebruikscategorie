@@ -271,6 +271,11 @@
     "@id" : "http://www.w3.org/2004/02/skos/core#prefLabel",
     "@language" : "nl"
   },
+  "prefLabel_en" : {
+    "@id" : "http://www.w3.org/2004/02/skos/core#prefLabel",
+    "@language" : "en",
+    "@container" : "@set"
+  },
   "provenance" : {
     "@id" : "http://purl.org/dc/terms/provenance"
   },

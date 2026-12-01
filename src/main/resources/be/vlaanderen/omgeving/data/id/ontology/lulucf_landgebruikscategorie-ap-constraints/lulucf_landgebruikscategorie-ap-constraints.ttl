@@ -252,11 +252,14 @@ omg_ps:prefLabel
     a                sh:PropertyShape ;
     rdfs:label       "voorkeurslabel"@nl ;
     sh:name          "voorkeurslabel"@nl ;
-    sh:description   "Het voorkeurslabel in de Nederlandse taal. Slechts 1 voorkeurslabel is toegelaten."@nl ;
+    sh:description   "Het voorkeurslabel in het Nederlands en optioneel in het Engels. Een Nederlands voorkeurslabel is verplicht; maximaal 1 voorkeurslabel per taal."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" ) ;
-    sh:maxCount      1 ;
+    sh:languageIn    ( "nl" "en" ) ;
+    sh:uniqueLang    true ;
+    sh:qualifiedValueShape [ sh:languageIn ( "nl" ) ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:maxCount      2 ;
     sh:minCount      1 ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:prefLabel .

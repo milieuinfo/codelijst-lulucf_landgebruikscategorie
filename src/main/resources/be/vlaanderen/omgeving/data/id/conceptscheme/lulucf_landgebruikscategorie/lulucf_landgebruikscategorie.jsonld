@@ -270,6 +270,11 @@
             "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
             "@language": "nl"
         },
+        "prefLabel_en": {
+            "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
+            "@language": "en",
+            "@container": "@set"
+        },
         "provenance": {
             "@id": "http://purl.org/dc/terms/provenance"
         },
@@ -551,7 +556,10 @@
             ],
             "notation": "10",
             "note": "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006).",
-            "prefLabel": "Forest",
+            "prefLabel": "Bos",
+            "prefLabel_en": [
+                "Forest"
+            ],
             "semanticRelation": [
                 "cat:11",
                 "cat:12",
@@ -568,7 +576,10 @@
             "broaderTransitive": "cat:10",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "11",
-            "prefLabel": "Forest land – coniferous",
+            "prefLabel": "Bos – naaldhout",
+            "prefLabel_en": [
+                "Forest land – coniferous"
+            ],
             "semanticRelation": [
                 "cat:10"
             ]
@@ -582,7 +593,10 @@
             "broaderTransitive": "cat:10",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "12",
-            "prefLabel": "Forest land – deciduous",
+            "prefLabel": "Bos – loofhout",
+            "prefLabel_en": [
+                "Forest land – deciduous"
+            ],
             "semanticRelation": [
                 "cat:10"
             ]
@@ -596,7 +610,10 @@
             "broaderTransitive": "cat:10",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "13",
-            "prefLabel": "Forest land – mixed",
+            "prefLabel": "Bos – gemengd",
+            "prefLabel_en": [
+                "Forest land – mixed"
+            ],
             "semanticRelation": [
                 "cat:10"
             ]
@@ -620,7 +637,10 @@
             ],
             "notation": "20",
             "note": "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006).",
-            "prefLabel": "Cropland",
+            "prefLabel": "Akkerland",
+            "prefLabel_en": [
+                "Cropland"
+            ],
             "semanticRelation": [
                 "cat:21",
                 "cat:22",
@@ -637,7 +657,10 @@
             "broaderTransitive": "cat:20",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "21",
-            "prefLabel": "Cropland – annual crops",
+            "prefLabel": "Akkerland – eenjarige teelten",
+            "prefLabel_en": [
+                "Cropland – annual crops"
+            ],
             "semanticRelation": [
                 "cat:20"
             ]
@@ -651,7 +674,10 @@
             "broaderTransitive": "cat:20",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "22",
-            "prefLabel": "Cropland – temporary grassland",
+            "prefLabel": "Akkerland – tijdelijk grasland",
+            "prefLabel_en": [
+                "Cropland – temporary grassland"
+            ],
             "semanticRelation": [
                 "cat:20"
             ]
@@ -665,7 +691,10 @@
             "broaderTransitive": "cat:20",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "23",
-            "prefLabel": "Cropland – orchards",
+            "prefLabel": "Akkerland – boomgaarden",
+            "prefLabel_en": [
+                "Cropland – orchards"
+            ],
             "semanticRelation": [
                 "cat:20"
             ]
@@ -691,7 +720,10 @@
             ],
             "notation": "30",
             "note": "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006).",
-            "prefLabel": "Grassland",
+            "prefLabel": "Grasland",
+            "prefLabel_en": [
+                "Grassland"
+            ],
             "semanticRelation": [
                 "cat:31",
                 "cat:32",
@@ -709,7 +741,10 @@
             "broaderTransitive": "cat:30",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "31",
-            "prefLabel": "Permanent grassland (in agricultural use)",
+            "prefLabel": "Permanent grasland (in landbouwgebruik)",
+            "prefLabel_en": [
+                "Permanent grassland (in agricultural use)"
+            ],
             "semanticRelation": [
                 "cat:30"
             ]
@@ -723,7 +758,10 @@
             "broaderTransitive": "cat:30",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "32",
-            "prefLabel": "Grassland not in agricultural use",
+            "prefLabel": "Grasland niet in landbouwgebruik",
+            "prefLabel_en": [
+                "Grassland not in agricultural use"
+            ],
             "semanticRelation": [
                 "cat:30"
             ]
@@ -737,7 +775,10 @@
             "broaderTransitive": "cat:30",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "33",
-            "prefLabel": "Heath, shrubs, scrubs",
+            "prefLabel_en": [
+                "Heath, shrubs, scrubs"
+            ],
+            "prefLabel": "Heide, struweel en struikgewas",
             "semanticRelation": [
                 "cat:30"
             ]
@@ -751,7 +792,10 @@
             "broaderTransitive": "cat:30",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "34",
-            "prefLabel": "Trees outside forest",
+            "prefLabel": "Bomen buiten bos",
+            "prefLabel_en": [
+                "Trees outside forest"
+            ],
             "semanticRelation": [
                 "cat:30"
             ]
@@ -777,6 +821,9 @@
             ],
             "notation": "40",
             "note": "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006).",
+            "prefLabel_en": [
+                "Wetland"
+            ],
             "prefLabel": "Wetland",
             "semanticRelation": [
                 "cat:41",
@@ -795,6 +842,9 @@
             "broaderTransitive": "cat:40",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "41",
+            "prefLabel_en": [
+                "Open water"
+            ],
             "prefLabel": "Open water",
             "semanticRelation": [
                 "cat:40"
@@ -809,7 +859,10 @@
             "broaderTransitive": "cat:40",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "42",
-            "prefLabel": "inland marshes, wetlands on mineral soils",
+            "prefLabel": "Binnenlandse moerassen, wetlands op minerale bodem",
+            "prefLabel_en": [
+                "inland marshes, wetlands on mineral soils"
+            ],
             "semanticRelation": [
                 "cat:40"
             ]
@@ -823,7 +876,10 @@
             "broaderTransitive": "cat:40",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "43",
-            "prefLabel": "mires, bogs and fens",
+            "prefLabel": "Venen, hoogvenen en laagvenen",
+            "prefLabel_en": [
+                "mires, bogs and fens"
+            ],
             "semanticRelation": [
                 "cat:40"
             ]
@@ -837,7 +893,10 @@
             "broaderTransitive": "cat:40",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "44",
-            "prefLabel": "Estuaria/Intertidal flats",
+            "prefLabel_en": [
+                "Estuaria/Intertidal flats"
+            ],
+            "prefLabel": "Estuaria/intergetijdengebieden",
             "semanticRelation": [
                 "cat:40"
             ]
@@ -861,7 +920,10 @@
             ],
             "notation": "50",
             "note": "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006).",
-            "prefLabel": "Settlement",
+            "prefLabel": "Bebouwd gebied",
+            "prefLabel_en": [
+                "Settlement"
+            ],
             "semanticRelation": [
                 "cat:51",
                 "cat:52",
@@ -880,7 +942,10 @@
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "51",
             "note": "All sealed developed land of the category settlement.",
-            "prefLabel": "Sealed settlement",
+            "prefLabel_en": [
+                "Sealed settlement"
+            ],
+            "prefLabel": "Verhard bebouwd gebied",
             "semanticRelation": [
                 "cat:50"
             ]
@@ -894,7 +959,10 @@
             "broaderTransitive": "cat:50",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "52",
-            "prefLabel": "Unsealed settlement – high green",
+            "prefLabel": "Onverhard bebouwd gebied – veel groen",
+            "prefLabel_en": [
+                "Unsealed settlement – high green"
+            ],
             "semanticRelation": [
                 "cat:50"
             ]
@@ -908,7 +976,10 @@
             "broaderTransitive": "cat:50",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "53",
-            "prefLabel": "Unsealed settlement – low green",
+            "prefLabel": "Onverhard bebouwd gebied – weinig groen",
+            "prefLabel_en": [
+                "Unsealed settlement – low green"
+            ],
             "semanticRelation": [
                 "cat:50"
             ]
@@ -920,7 +991,10 @@
             ],
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "60",
-            "prefLabel": "Other land",
+            "prefLabel_en": [
+                "Other land"
+            ],
+            "prefLabel": "Overig land",
             "topConceptOf": "cat:lulucf_landgebruikscategorie"
         },
         {
@@ -938,7 +1012,10 @@
                 "cat:60"
             ],
             "note": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
-            "prefLabel": "LULUCF land use categories"
+            "prefLabel_en": [
+                "LULUCF land use categories"
+            ],
+            "prefLabel": "LULUCF-landgebruikscategorieën"
         }
     ]
 }
