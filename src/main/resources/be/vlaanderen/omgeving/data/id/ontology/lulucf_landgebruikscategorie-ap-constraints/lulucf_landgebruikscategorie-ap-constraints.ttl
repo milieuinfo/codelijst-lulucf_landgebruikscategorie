@@ -229,10 +229,11 @@ omg_ps:definition
     a                sh:PropertyShape ;
     rdfs:label       "definitie"@nl ;
     sh:name          "definitie"@nl ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@nl ;
+    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema, in het Nederlands en/of het Engels. Maximaal 1 definitie per taal."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" "en" ) ;
+    sh:uniqueLang    true ;
     sh:maxCount      2 ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:definition .

@@ -75,12 +75,12 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
 
 cat:10 a skos:Concept;
-    skos:definition "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006)."@nl;
+    skos:definition "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006)."@en, "Alle land met houtige vegetatie dat voldoet aan de drempelwaarden die in de nationale broeikasgasinventaris gebruikt worden om bos te definiëren, of dat het potentieel heeft om aan deze drempelwaarden te voldoen (drempelwaarden: oppervlakte (ha): 0,5, kroonbedekking (%): 20, boomhoogte (m): 5) (Eggleston et al., 2006)."@nl;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:narrower cat:11, cat:12, cat:13;
     skos:narrowerTransitive cat:11, cat:12, cat:13;
     skos:notation "10";
-    skos:note "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006)."@nl;
+    skos:note "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006)."@en, "Alle land met houtige vegetatie dat voldoet aan de drempelwaarden die in de nationale broeikasgasinventaris gebruikt worden om bos te definiëren, of dat het potentieel heeft om aan deze drempelwaarden te voldoen (drempelwaarden: oppervlakte (ha): 0,5, kroonbedekking (%): 20, boomhoogte (m): 5) (Eggleston et al., 2006)."@nl;
     skos:prefLabel "Bos"@nl, "Forest"@en;
     skos:semanticRelation cat:11, cat:12, cat:13;
     skos:topConceptOf cat:lulucf_landgebruikscategorie.
@@ -106,12 +106,12 @@ cat:13 a skos:Concept;
     skos:prefLabel "Bos – gemengd"@nl, "Forest land – mixed"@en;
     skos:semanticRelation cat:10.
 cat:20 a skos:Concept;
-    skos:definition "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006)."@nl;
+    skos:definition "Bewerkt land, inclusief rijstvelden, en agroforestrysystemen waarvan de vegetatiestructuur onder de drempelwaarden voor de categorie bos valt (Eggleston et al., 2006)."@nl, "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006)."@en;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:narrower cat:21, cat:22, cat:23;
     skos:narrowerTransitive cat:21, cat:22, cat:23;
     skos:notation "20";
-    skos:note "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006)."@nl;
+    skos:note "Bewerkt land, inclusief rijstvelden, en agroforestrysystemen waarvan de vegetatiestructuur onder de drempelwaarden voor de categorie bos valt (Eggleston et al., 2006)."@nl, "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006)."@en;
     skos:prefLabel "Akkerland"@nl, "Cropland"@en;
     skos:semanticRelation cat:21, cat:22, cat:23;
     skos:topConceptOf cat:lulucf_landgebruikscategorie.
@@ -137,12 +137,12 @@ cat:23 a skos:Concept;
     skos:prefLabel "Akkerland – boomgaarden"@nl, "Cropland – orchards"@en;
     skos:semanticRelation cat:20.
 cat:30 a skos:Concept;
-    skos:definition "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006)."@nl;
+    skos:definition "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006)."@en, "Weiden en graslanden die niet als akkerland beschouwd worden. Deze categorie omvat ook systemen met houtige vegetatie en andere vegetatie die geen gras is, zoals kruiden en struiken, die onder de drempelwaarden voor de categorie bos vallen (Eggleston et al., 2006)."@nl;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:narrower cat:31, cat:32, cat:33, cat:34;
     skos:narrowerTransitive cat:31, cat:32, cat:33, cat:34;
     skos:notation "30";
-    skos:note "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006)."@nl;
+    skos:note "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006)."@en, "Weiden en graslanden die niet als akkerland beschouwd worden. Deze categorie omvat ook systemen met houtige vegetatie en andere vegetatie die geen gras is, zoals kruiden en struiken, die onder de drempelwaarden voor de categorie bos vallen (Eggleston et al., 2006)."@nl;
     skos:prefLabel "Grasland"@nl, "Grassland"@en;
     skos:semanticRelation cat:31, cat:32, cat:33, cat:34;
     skos:topConceptOf cat:lulucf_landgebruikscategorie.
@@ -175,12 +175,12 @@ cat:34 a skos:Concept;
     skos:prefLabel "Bomen buiten bos"@nl, "Trees outside forest"@en;
     skos:semanticRelation cat:30.
 cat:40 a skos:Concept;
-    skos:definition "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006)."@nl;
+    skos:definition "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006)."@en, "Gebieden met turfwinning en land dat het hele jaar of een deel van het jaar bedekt of verzadigd is met water (bv. veengebieden) en dat niet behoort tot de categorieën bos, akkerland, grasland of bebouwd gebied (Eggleston et al., 2006)."@nl;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:narrower cat:41, cat:42, cat:43, cat:44;
     skos:narrowerTransitive cat:41, cat:42, cat:43, cat:44;
     skos:notation "40";
-    skos:note "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006)."@nl;
+    skos:note "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006)."@en, "Gebieden met turfwinning en land dat het hele jaar of een deel van het jaar bedekt of verzadigd is met water (bv. veengebieden) en dat niet behoort tot de categorieën bos, akkerland, grasland of bebouwd gebied (Eggleston et al., 2006)."@nl;
     skos:prefLabel "Wetland"@en, "Wetland"@nl;
     skos:semanticRelation cat:41, cat:42, cat:43, cat:44;
     skos:topConceptOf cat:lulucf_landgebruikscategorie.
@@ -213,22 +213,22 @@ cat:44 a skos:Concept;
     skos:prefLabel "Estuaria/Intertidal flats"@en, "Estuaria/intergetijdengebieden"@nl;
     skos:semanticRelation cat:40.
 cat:50 a skos:Concept;
-    skos:definition "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006)."@nl;
+    skos:definition "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006)."@en, "Alle ontwikkeld land, inclusief transportinfrastructuur en woongebieden van elke omvang, tenzij die al onder andere categorieën vallen, zoals bos, akkerland, grasland of wetland (Eggleston et al., 2006)."@nl;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:narrower cat:51, cat:52, cat:53;
     skos:narrowerTransitive cat:51, cat:52, cat:53;
     skos:notation "50";
-    skos:note "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006)."@nl;
+    skos:note "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006)."@en, "Alle ontwikkeld land, inclusief transportinfrastructuur en woongebieden van elke omvang, tenzij die al onder andere categorieën vallen, zoals bos, akkerland, grasland of wetland (Eggleston et al., 2006)."@nl;
     skos:prefLabel "Bebouwd gebied"@nl, "Settlement"@en;
     skos:semanticRelation cat:51, cat:52, cat:53;
     skos:topConceptOf cat:lulucf_landgebruikscategorie.
 cat:51 a skos:Concept;
     skos:broader cat:50;
     skos:broaderTransitive cat:50;
-    skos:definition "All sealed developed land of the category settlement."@nl;
+    skos:definition "All sealed developed land of the category settlement."@en, "Alle verharde ontwikkelde grond van de categorie bebouwd gebied."@nl;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:notation "51";
-    skos:note "All sealed developed land of the category settlement."@nl;
+    skos:note "All sealed developed land of the category settlement."@en, "Alle verharde ontwikkelde grond van de categorie bebouwd gebied."@nl;
     skos:prefLabel "Sealed settlement"@en, "Verhard bebouwd gebied"@nl;
     skos:semanticRelation cat:50.
 cat:52 a skos:Concept;
@@ -251,7 +251,7 @@ cat:60 a skos:Concept;
     skos:prefLabel "Other land"@en, "Overig land"@nl;
     skos:topConceptOf cat:lulucf_landgebruikscategorie.
 cat:lulucf_landgebruikscategorie a skos:ConceptScheme;
-    skos:definition "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes."@nl;
+    skos:definition "Deze codelijst bevat een overzicht van de Vlaamse landgebruikscategorieën die gebruikt worden in de context van de Europese LULUCF-verordening voor de rapportering van de opslag en emissies van broeikasgassen gerelateerd aan landgebruiksveranderingen."@nl, "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes."@en;
     skos:hasTopConcept cat:10, cat:20, cat:30, cat:40, cat:50, cat:60;
-    skos:note "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes."@nl;
+    skos:note "Deze codelijst bevat een overzicht van de Vlaamse landgebruikscategorieën die gebruikt worden in de context van de Europese LULUCF-verordening voor de rapportering van de opslag en emissies van broeikasgassen gerelateerd aan landgebruiksveranderingen."@nl, "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes."@en;
     skos:prefLabel "LULUCF land use categories"@en, "LULUCF-landgebruikscategorieën"@nl.

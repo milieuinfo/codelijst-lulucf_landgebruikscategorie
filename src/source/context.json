@@ -301,9 +301,17 @@
     "@id" : "http://www.w3.org/2004/02/skos/core#note",
     "@language" : "nl"
   },
+  "note_en" : {
+    "@id" : "http://www.w3.org/2004/02/skos/core#note",
+    "@language" : "en"
+  },
   "definition" : {
     "@id" : "http://www.w3.org/2004/02/skos/core#definition",
     "@language" : "nl"
+  },
+  "definition_en" : {
+    "@id" : "http://www.w3.org/2004/02/skos/core#definition",
+    "@language" : "en"
   },
   "scopeNote" : {
     "@id" : "http://www.w3.org/2004/02/skos/core#scopeNote",

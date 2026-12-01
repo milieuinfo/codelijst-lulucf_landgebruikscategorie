@@ -4,7 +4,8 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006).",
+        "definition_en": "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006).",
+        "definition": "Alle land met houtige vegetatie dat voldoet aan de drempelwaarden die in de nationale broeikasgasinventaris gebruikt worden om bos te definiëren, of dat het potentieel heeft om aan deze drempelwaarden te voldoen (drempelwaarden: oppervlakte (ha): 0,5, kroonbedekking (%): 20, boomhoogte (m): 5) (Eggleston et al., 2006).",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11",
@@ -17,7 +18,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/13"
         ],
         "notation": "10",
-        "note": "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006).",
+        "note_en": "All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006).",
+        "note": "Alle land met houtige vegetatie dat voldoet aan de drempelwaarden die in de nationale broeikasgasinventaris gebruikt worden om bos te definiëren, of dat het potentieel heeft om aan deze drempelwaarden te voldoen (drempelwaarden: oppervlakte (ha): 0,5, kroonbedekking (%): 20, boomhoogte (m): 5) (Eggleston et al., 2006).",
         "prefLabel": "Bos",
         "prefLabel_en": [
             "Forest"
@@ -85,7 +87,8 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006).",
+        "definition": "Bewerkt land, inclusief rijstvelden, en agroforestrysystemen waarvan de vegetatiestructuur onder de drempelwaarden voor de categorie bos valt (Eggleston et al., 2006).",
+        "definition_en": "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006).",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/21",
@@ -98,7 +101,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23"
         ],
         "notation": "20",
-        "note": "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006).",
+        "note": "Bewerkt land, inclusief rijstvelden, en agroforestrysystemen waarvan de vegetatiestructuur onder de drempelwaarden voor de categorie bos valt (Eggleston et al., 2006).",
+        "note_en": "Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006).",
         "prefLabel": "Akkerland",
         "prefLabel_en": [
             "Cropland"
@@ -166,7 +170,8 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006).",
+        "definition_en": "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006).",
+        "definition": "Weiden en graslanden die niet als akkerland beschouwd worden. Deze categorie omvat ook systemen met houtige vegetatie en andere vegetatie die geen gras is, zoals kruiden en struiken, die onder de drempelwaarden voor de categorie bos vallen (Eggleston et al., 2006).",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/31",
@@ -181,7 +186,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/34"
         ],
         "notation": "30",
-        "note": "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006).",
+        "note_en": "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006).",
+        "note": "Weiden en graslanden die niet als akkerland beschouwd worden. Deze categorie omvat ook systemen met houtige vegetatie en andere vegetatie die geen gras is, zoals kruiden en struiken, die onder de drempelwaarden voor de categorie bos vallen (Eggleston et al., 2006).",
         "prefLabel": "Grasland",
         "prefLabel_en": [
             "Grassland"
@@ -267,7 +273,8 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006).",
+        "definition_en": "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006).",
+        "definition": "Gebieden met turfwinning en land dat het hele jaar of een deel van het jaar bedekt of verzadigd is met water (bv. veengebieden) en dat niet behoort tot de categorieën bos, akkerland, grasland of bebouwd gebied (Eggleston et al., 2006).",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/41",
@@ -282,7 +289,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/44"
         ],
         "notation": "40",
-        "note": "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006).",
+        "note_en": "Areas with peat extraction and land that is covered or saturated with water throughout all or part of the year (e.g., peatlands) and that does not belong to the categories of forest, cropland, grassland or settlement (Eggleston et al., 2006).",
+        "note": "Gebieden met turfwinning en land dat het hele jaar of een deel van het jaar bedekt of verzadigd is met water (bv. veengebieden) en dat niet behoort tot de categorieën bos, akkerland, grasland of bebouwd gebied (Eggleston et al., 2006).",
         "prefLabel_en": [
             "Wetland"
         ],
@@ -368,7 +376,8 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006).",
+        "definition_en": "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006).",
+        "definition": "Alle ontwikkeld land, inclusief transportinfrastructuur en woongebieden van elke omvang, tenzij die al onder andere categorieën vallen, zoals bos, akkerland, grasland of wetland (Eggleston et al., 2006).",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "narrower": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/51",
@@ -381,7 +390,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/53"
         ],
         "notation": "50",
-        "note": "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006).",
+        "note_en": "All developed land, including transport infrastructure and residential areas of any size, unless they already fall under other categories such as forest, cropland, grassland or wetland (Eggleston et al., 2006).",
+        "note": "Alle ontwikkeld land, inclusief transportinfrastructuur en woongebieden van elke omvang, tenzij die al onder andere categorieën vallen, zoals bos, akkerland, grasland of wetland (Eggleston et al., 2006).",
         "prefLabel": "Bebouwd gebied",
         "prefLabel_en": [
             "Settlement"
@@ -400,10 +410,12 @@
         ],
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/50",
         "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/50",
-        "definition": "All sealed developed land of the category settlement.",
+        "definition_en": "All sealed developed land of the category settlement.",
+        "definition": "Alle verharde ontwikkelde grond van de categorie bebouwd gebied.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "notation": "51",
-        "note": "All sealed developed land of the category settlement.",
+        "note_en": "All sealed developed land of the category settlement.",
+        "note": "Alle verharde ontwikkelde grond van de categorie bebouwd gebied.",
         "prefLabel_en": [
             "Sealed settlement"
         ],
@@ -464,7 +476,8 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
         ],
-        "definition": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
+        "definition": "Deze codelijst bevat een overzicht van de Vlaamse landgebruikscategorieën die gebruikt worden in de context van de Europese LULUCF-verordening voor de rapportering van de opslag en emissies van broeikasgassen gerelateerd aan landgebruiksveranderingen.",
+        "definition_en": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
         "hasTopConcept": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10",
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/20",
@@ -473,7 +486,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/50",
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/60"
         ],
-        "note": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
+        "note": "Deze codelijst bevat een overzicht van de Vlaamse landgebruikscategorieën die gebruikt worden in de context van de Europese LULUCF-verordening voor de rapportering van de opslag en emissies van broeikasgassen gerelateerd aan landgebruiksveranderingen.",
+        "note_en": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
         "prefLabel_en": [
             "LULUCF land use categories"
         ],
