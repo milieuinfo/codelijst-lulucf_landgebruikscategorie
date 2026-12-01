@@ -568,7 +568,7 @@
             "broaderTransitive": "cat:10",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "11",
-            "prefLabel": "Forest land – confiferous",
+            "prefLabel": "Forest land – coniferous",
             "semanticRelation": [
                 "cat:10"
             ]
@@ -665,7 +665,7 @@
             "broaderTransitive": "cat:20",
             "inScheme": "cat:lulucf_landgebruikscategorie",
             "notation": "23",
-            "prefLabel": "Cropland – ochards",
+            "prefLabel": "Cropland – orchards",
             "semanticRelation": [
                 "cat:20"
             ]

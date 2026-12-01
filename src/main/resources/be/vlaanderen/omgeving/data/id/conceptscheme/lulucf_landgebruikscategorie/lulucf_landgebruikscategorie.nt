@@ -19,7 +19,7 @@
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11> <http://www.w3.org/2004/02/skos/core#broaderTransitive> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11> <http://www.w3.org/2004/02/skos/core#notation> "11" .
-<https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11> <http://www.w3.org/2004/02/skos/core#prefLabel> "Forest land – confiferous"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11> <http://www.w3.org/2004/02/skos/core#prefLabel> "Forest land – coniferous"@nl .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/11> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/12> <http://www.w3.org/2004/02/skos/core#broader> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10> .
@@ -70,7 +70,7 @@
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23> <http://www.w3.org/2004/02/skos/core#broaderTransitive> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/20> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23> <http://www.w3.org/2004/02/skos/core#notation> "23" .
-<https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23> <http://www.w3.org/2004/02/skos/core#prefLabel> "Cropland – ochards"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23> <http://www.w3.org/2004/02/skos/core#prefLabel> "Cropland – orchards"@nl .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/23> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/20> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/30> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/30> <http://www.w3.org/2004/02/skos/core#definition> "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006)."@nl .

@@ -35,7 +35,7 @@
         "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "notation": "11",
-        "prefLabel": "Forest land – confiferous",
+        "prefLabel": "Forest land – coniferous",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10"
         ]
@@ -132,7 +132,7 @@
         "broaderTransitive": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/20",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/lulucf_landgebruikscategorie",
         "notation": "23",
-        "prefLabel": "Cropland – ochards",
+        "prefLabel": "Cropland – orchards",
         "semanticRelation": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/20"
         ]

@@ -1,13 +1,13 @@
 uri,type,topConceptOf,inScheme,prefLabel,altLabel,notation,definition,scopeNote,broader
 cat:lulucf_landgebruikscategorie,skos:ConceptScheme,,,LULUCF land use categories,,,This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes. ,,
 cat:10,skos:Concept,cat:lulucf_landgebruikscategorie,cat:lulucf_landgebruikscategorie,Forest,,10,"All land with woody vegetation that meets the thresholds used to define forest in the national greenhouse gas inventory or that has the potential to meet these thresholds (thresholds; area (ha): 0.5, tree crown cover (%): 20, tree height (m): 5) (Eggleston et al., 2006).",,
-cat:11,skos:Concept,,cat:lulucf_landgebruikscategorie,Forest land – confiferous,,11,,,cat:10
+cat:11,skos:Concept,,cat:lulucf_landgebruikscategorie,Forest land – coniferous,,11,,,cat:10
 cat:12,skos:Concept,,cat:lulucf_landgebruikscategorie,Forest land – deciduous,,12,,,cat:10
 cat:13,skos:Concept,,cat:lulucf_landgebruikscategorie,Forest land – mixed,,13,,,cat:10
 cat:20,skos:Concept,cat:lulucf_landgebruikscategorie,cat:lulucf_landgebruikscategorie,Cropland,,20,"Cultivated land, including rice fields, and agroforestry systems whose vegetation structure falls below the thresholds for the forest category (Eggleston et al., 2006). ",,
 cat:21,skos:Concept,,cat:lulucf_landgebruikscategorie,Cropland – annual crops,,21,,,cat:20
 cat:22,skos:Concept,,cat:lulucf_landgebruikscategorie,Cropland – temporary grassland,,22,,,cat:20
-cat:23,skos:Concept,,cat:lulucf_landgebruikscategorie,Cropland – ochards,,23,,,cat:20
+cat:23,skos:Concept,,cat:lulucf_landgebruikscategorie,Cropland – orchards,,23,,,cat:20
 cat:30,skos:Concept,cat:lulucf_landgebruikscategorie,cat:lulucf_landgebruikscategorie,Grassland,,30,"Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006). ",,
 cat:31,skos:Concept,,cat:lulucf_landgebruikscategorie,Permanent grassland (in agricultural use),,31,,,cat:30
 cat:32,skos:Concept,,cat:lulucf_landgebruikscategorie,Grassland not in agricultural use,,32,,,cat:30

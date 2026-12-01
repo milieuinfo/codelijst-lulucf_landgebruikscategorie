@@ -89,7 +89,7 @@ cat:11 a skos:Concept;
     skos:broaderTransitive cat:10;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:notation "11";
-    skos:prefLabel "Forest land – confiferous"@nl;
+    skos:prefLabel "Forest land – coniferous"@nl;
     skos:semanticRelation cat:10.
 cat:12 a skos:Concept;
     skos:broader cat:10;
@@ -134,7 +134,7 @@ cat:23 a skos:Concept;
     skos:broaderTransitive cat:20;
     skos:inScheme cat:lulucf_landgebruikscategorie;
     skos:notation "23";
-    skos:prefLabel "Cropland – ochards"@nl;
+    skos:prefLabel "Cropland – orchards"@nl;
     skos:semanticRelation cat:20.
 cat:30 a skos:Concept;
     skos:definition "Pastures and grasslands that are not considered arable land. This category also includes systems with woody vegetation and other vegetation that is not grass, such as herbs and shrubs, that fall below the thresholds for the forest category (Eggleston et al., 2006)."@nl;

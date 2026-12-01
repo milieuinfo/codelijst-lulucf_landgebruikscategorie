@@ -18,30 +18,30 @@
 @prefix foaf:          <http://xmlns.com/foaf/0.1/> .
 @prefix dcat:  <http://www.w3.org/ns/dcat#> .
 
-omg_ont:luchtzuiveringssysteem-ap-constraints
+omg_ont:lulucf_landgebruikscategorie-ap-constraints
     a               owl:Ontology ;
     rdfs:comment
-                    "Specifieert hoe de data in de codelijst van luchtzuiveringssystemen te encoderen in RDF (i.e. RDF termen, kardinaliteiten,...)."@en ;
-    rdfs:label      "Matrix AP Constraints"@en ;
-    dct:abstract    "Het luchtzuiveringssysteem applicatieprofiel specifieert de RDF termen (klassen en properties) en bijhorende constraints die gebruikt worden voor het beschrijven van luchtzuiveringssystemen. Het maakt hierbij zoveel mogelijk gebruik van bestaande termen (klassen en properties) uit bestaande , skos, dbo, dbp en een minimale set van nieuwe termen gedefinieerd in het Matrix Vocabularium."@en ;
-    dct:alternative "Matrix AP Shapes"@en ;
+                    "Specifieert hoe de data in de codelijst van LULUCF landgebruikscategorieën te encoderen in RDF (i.e. RDF termen, kardinaliteiten,...)."@nl ;
+    rdfs:label      "LULUCF landgebruikscategorie AP Constraints"@nl ;
+    dct:abstract    "Het LULUCF landgebruikscategorie applicatieprofiel specifieert de RDF termen (klassen en properties) en bijhorende constraints die gebruikt worden voor het beschrijven van LULUCF landgebruikscategorieën. Het maakt hierbij zoveel mogelijk gebruik van bestaande termen (klassen en properties) uit bestaande vocabularia, zoals skos, dct en dcat."@nl ;
+    dct:alternative "LULUCF landgebruikscategorie AP Shapes"@nl ;
     dct:creator     omg_ag_cl:creator ;
-    dct:description "Dit is de SHACL encodering van het applicatieprofiel van een luchtzuiveringssysteem."@en ;
-    dct:issued      "2022-10-03"^^xsd:date ;
-    dct:title       "Matrix AP Constraints"@en ;
-    xkos:belongsTo  omg_dataset:codelijst-luchtzuiveringssysteem ;
-    xhv:last        omg_voc:luchtzuiveringssysteem-ap-constraints ;
-    owl:sameAs      omg_voc:luchtzuiveringssysteem-ap-constraints ;
-    owl:versionInfo "Versie 1.0.0  oktober 2023"@en .
+    dct:description "Dit is de SHACL encodering van het applicatieprofiel van een LULUCF landgebruikscategorie."@nl ;
+    dct:issued      "2025-10-28"^^xsd:date ;
+    dct:title       "LULUCF landgebruikscategorie AP Constraints"@nl ;
+    xkos:belongsTo  omg_dataset:codelijst-lulucf_landgebruikscategorie ;
+    xhv:last        omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    owl:sameAs      omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    owl:versionInfo "Versie 1.0.0 oktober 2025"@nl .
 
 
-omg_voc:luchtzuiveringssysteem-ap-constraints
+omg_voc:lulucf_landgebruikscategorie-ap-constraints
     a          owl:Ontology ;
-    rdfs:label "Matrix AP Constraints"@en ;
-    owl:sameAs omg_ont:luchtzuiveringssysteem-ap-constraints .
+    rdfs:label "LULUCF landgebruikscategorie AP Constraints"@nl ;
+    owl:sameAs omg_ont:lulucf_landgebruikscategorie-ap-constraints .
 
 omg_ag_cl:creator
-    rdfs:label "Ontwikkelaar codelijst"@en ;
+    rdfs:label "Ontwikkelaar codelijst"@nl ;
     schema:affiliation vl_org:OVO003749 ;
     a foaf:Person;
     foaf:firstName "Geert";
@@ -51,10 +51,10 @@ omg_ag_cl:creator
 # Node Shapes
 ons:schema
     a                sh:NodeShape ;
-    rdfs:label       "conceptschema van luchtzuiveringssystemen"@en ;
-    sh:name          "conceptschema van luchtzuiveringssystemen"@en ;
-    sh:description   "Het schema waarbinnen de luchtzuiveringssystemen gedefinieerd zijn"@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "conceptschema van LULUCF landgebruikscategorieën"@nl ;
+    sh:name          "conceptschema van LULUCF landgebruikscategorieën"@nl ;
+    sh:description   "Het schema waarbinnen de LULUCF landgebruikscategorieën gedefinieerd zijn"@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:property      omg_ps:conceptscheme_prefLabel, omg_ps:schema_hasTopConcept,
                      omg_ps:definition, omg_ps:rdf_type;
 
@@ -64,10 +64,10 @@ ons:schema
 
 ons:collection
     a                sh:NodeShape ;
-    rdfs:label       "verzameling"@en ;
-    sh:name          "verzameling"@en ;
-    sh:description   "Verzamelingen bundelen luchtzuiveringssystemen met gelijkaardige eigenschappen, analysemethoden of luchtzuiveringssystemen waarin ze gemeten worden."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "verzameling"@nl ;
+    sh:name          "verzameling"@nl ;
+    sh:description   "Verzamelingen bundelen landgebruikscategorieën met gelijkaardige eigenschappen."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:property      omg_ps:prefLabel, omg_ps:collection_member,
                      omg_ps:inScheme, omg_ps:rdf_type;
 
@@ -75,13 +75,13 @@ ons:collection
 
 
 
-ons:luchtzuiveringssysteem
+ons:lulucf_landgebruikscategorie
     a                sh:NodeShape ;
-    rdfs:label       "luchtzuiveringssysteem"@en ;
-    sh:name          "luchtzuiveringssysteem"@en ;
-    sh:description   "analysemethodes"@en ;
-    rdfs:comment     ""@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "LULUCF landgebruikscategorie"@nl ;
+    sh:name          "LULUCF landgebruikscategorie"@nl ;
+    sh:description   "Een categorie van landgebruik zoals gebruikt in de rapportering onder de Europese LULUCF-verordening."@nl ;
+    rdfs:comment     ""@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:property      omg_ps:notation, omg_ps:inScheme,
                      omg_ps:references, omg_ps:definition,
                      omg_ps:prefLabel, omg_ps:theme,
@@ -96,10 +96,10 @@ ons:luchtzuiveringssysteem
 
 omg_ps:rdf_type
     a                sh:PropertyShape ;
-    rdfs:label       "rdf type"@en ;
-    sh:name          "rdf type"@en ;
-    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "rdf type"@nl ;
+    sh:name          "rdf type"@nl ;
+    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
 
     sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
@@ -108,10 +108,10 @@ omg_ps:rdf_type
 
 omg_ps:topConceptOf
     a                sh:PropertyShape ;
-    rdfs:label       "topconcept van"@en ;
-    sh:name          "topconcept van"@en ;
-    sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "topconcept van"@nl ;
+    sh:name          "topconcept van"@nl ;
+    sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:class         skos:ConceptScheme ;
     sh:maxCount      1 ;
     sh:nodeKind      sh:IRI ;
@@ -120,51 +120,40 @@ omg_ps:topConceptOf
 
 omg_ps:theme
         a                sh:PropertyShape ;
-    rdfs:label       "thema"@en ;
-    sh:name          "thema"@en ;
-    sh:description   "De relatie naar een europees thema"@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "thema"@nl ;
+    sh:name          "thema"@nl ;
+    sh:description   "De relatie naar een europees thema"@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:nodeKind      sh:IRI ;
     sh:path          dcat:theme .
 
 #omg_ps:narrower
 #    a                sh:PropertyShape ;
-#    rdfs:label       "specifieker concept"@en ;
-#    sh:name          "specifieker concept"@en ;
-#    sh:description   "De relatie tussen een concept en een nauwer, specifieker concept binnen hetzelfde schema."@en ;
-#    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+#    rdfs:label       "specifieker concept"@nl ;
+#    sh:name          "specifieker concept"@nl ;
+#    sh:description   "De relatie tussen een concept en een nauwer, specifieker concept binnen hetzelfde schema."@nl ;
+#    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
 #    sh:class         skos:Concept ;
 #    sh:nodeKind      sh:IRI ;
 #    sh:path          skos:narrower .
 
 #omg_ps:broader
 #    a                sh:PropertyShape ;
-#    rdfs:label       "breder concept"@en ;
-#    sh:name          "breder concept"@en ;
-#    sh:description   "De relatie tussen een concept en een breder, minder specifiek concept binnen hetzelfde schema."@en ;
-#    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+#    rdfs:label       "breder concept"@nl ;
+#    sh:name          "breder concept"@nl ;
+#    sh:description   "De relatie tussen een concept en een breder, minder specifiek concept binnen hetzelfde schema."@nl ;
+#    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
 #    sh:class         skos:Concept ;
 #    sh:maxCount      1 ;
 #    sh:nodeKind      sh:IRI ;
 #    sh:path          skos:broader .
 
-omg_ps:topConceptOf
-    a                sh:PropertyShape ;
-    rdfs:label       "topconcept van"@en ;
-    sh:name          "topconcept van"@en ;
-    sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
-    sh:class         skos:ConceptScheme ;
-    sh:maxCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:topConceptOf .
-
 omg_ps:altLabel
     a                sh:PropertyShape ;
-    rdfs:label       "alternatief label"@en ;
-    sh:name          "alternatief label"@en ;
-    sh:description   "Een alternatief lexicaal label voor een bepaalde bron."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "alternatief label"@nl ;
+    sh:name          "alternatief label"@nl ;
+    sh:description   "Een alternatief lexicaal label voor een bepaalde bron."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" "en" ) ;
     sh:nodeKind      sh:Literal ;
@@ -172,10 +161,10 @@ omg_ps:altLabel
 
 omg_ps:collection_member
     a                sh:PropertyShape ;
-    rdfs:label       "onderdeel"@en ;
-    sh:name          "onderdeel"@en ;
-    sh:description   "Een collectie heeft minstens 1 onderdeel."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "onderdeel"@nl ;
+    sh:name          "onderdeel"@nl ;
+    sh:description   "Een collectie heeft minstens 1 onderdeel."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:class         skos:Concept ;
     sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
@@ -185,19 +174,19 @@ omg_ps:collection_member
 
 #omg_ps:exactMatch
 #    a                sh:PropertyShape ;
-#    rdfs:label       "heeft exacte overeenkomst"@en ;
-#    sh:name          "heeft exacte overeenkomst"@en ;
-#    sh:description   "skos:exactMatch wordt gebruikt om twee concepten te koppelen, wat aangeeft dat er een hoge mate van vertrouwen bestaat dat de concepten onderling uitwisselbaar kunnen worden gebruikt in een breed scala aan toepassingen voor het ophalen van informatie. skos:exactMatch is een transitieve eigenschap en is een subeigenschap van skos:closeMatch"@en ;
-#    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+#    rdfs:label       "heeft exacte overeenkomst"@nl ;
+#    sh:name          "heeft exacte overeenkomst"@nl ;
+#    sh:description   "skos:exactMatch wordt gebruikt om twee concepten te koppelen, wat aangeeft dat er een hoge mate van vertrouwen bestaat dat de concepten onderling uitwisselbaar kunnen worden gebruikt in een breed scala aan toepassingen voor het ophalen van informatie. skos:exactMatch is een transitieve eigenschap en is een subeigenschap van skos:closeMatch"@nl ;
+#    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
 #    sh:nodeKind      sh:IRI ;
 #    sh:path          skos:exactMatch .
 
 omg_ps:notation
     a                sh:PropertyShape ;
-    rdfs:label       "notatie"@en ;
-    sh:name          "notatie"@en ;
-    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens zoals \"PCB151\" of \"EtFOSA\" die wordt gebruikt om een luchtzuiveringssysteem op unieke wijze te identificeren binnen de context van dit schema."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "notatie"@nl ;
+    sh:name          "notatie"@nl ;
+    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens zoals \"10\" of \"21\" die wordt gebruikt om een landgebruikscategorie op unieke wijze te identificeren binnen de context van dit schema."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      xsd:string ;
     sh:nodeKind      sh:Literal ;
     sh:property      omg_ps:unique_notation ;
@@ -205,10 +194,10 @@ omg_ps:notation
 
 omg_ps:unique_notation
     a                  sh:PropertyShape ;
-    rdfs:label         "unieke notatie"@en ;
-    sh:name            "unieke notatie"@en ;
-    sh:description     "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens zoals \"PCB151\" of \"EtFOSA\" die wordt gebruikt om een luchtzuiveringssysteem op unieke wijze te identificeren binnen de context van dit schema. Er kan vanuit verschillende classificatiesystemen, met meerdere notaties verwezen worden naar een luchtzuiveringssysteem, maar een notatie is uniek voor een luchtzuiveringssysteem, ttz. vanuit 1 notatie kan slechts naar 1 luchtzuiveringssysteem worden verwezen."@en ;
-    rdfs:isDefinedBy   omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label         "unieke notatie"@nl ;
+    sh:name            "unieke notatie"@nl ;
+    sh:description     "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens zoals \"10\" of \"21\" die wordt gebruikt om een landgebruikscategorie op unieke wijze te identificeren binnen de context van dit schema. Er kan vanuit verschillende classificatiesystemen, met meerdere notaties verwezen worden naar een landgebruikscategorie, maar een notatie is uniek voor een landgebruikscategorie, ttz. vanuit 1 notatie kan slechts naar 1 landgebruikscategorie worden verwezen."@nl ;
+    rdfs:isDefinedBy   omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:nodeKind        sh:IRI ;
     sh:targetObjectsOf skos:notation ;
     sh:path            [ sh:inversePath skos:notation ] ;
@@ -217,10 +206,10 @@ omg_ps:unique_notation
 
 omg_ps:schema_hasTopConcept
     a                sh:PropertyShape ;
-    rdfs:label       "heeft topconcept"@en ;
-    sh:name          "heeft topconcept"@en ;
-    sh:description   "Verbindt een conceptschema met een concept dat bovenaan in een 'broader/narrower' hierarchie staat en voorziet aldus een ingang tot die hierarchie."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "heeft topconcept"@nl ;
+    sh:name          "heeft topconcept"@nl ;
+    sh:description   "Verbindt een conceptschema met een concept dat bovenaan in een 'broader/narrower' hierarchie staat en voorziet aldus een ingang tot die hierarchie."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:class         skos:Concept ; #dbo:ChemicalCompound, dbo:ChemicalSubstance,
     sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
@@ -229,19 +218,19 @@ omg_ps:schema_hasTopConcept
 
 omg_ps:references
     a                sh:PropertyShape ;
-    rdfs:label       "wordt vermeld in"@en ;
-    sh:name          "wordt vermeld in"@en ;
-    sh:description   "Binnen dit schema wordt dct:references gebruikt om de relatie tussen analysemethodes en wat geanalyseerd wordt te leggen, die betrekking hebben op de luchtzuiveringssysteem."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "wordt vermeld in"@nl ;
+    sh:name          "wordt vermeld in"@nl ;
+    sh:description   "Binnen dit schema wordt dct:references gebruikt om te verwijzen naar bronnen die betrekking hebben op de landgebruikscategorie."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:nodeKind      sh:IRI ;
     sh:path          dct:references .
 
 omg_ps:definition
     a                sh:PropertyShape ;
-    rdfs:label       "definitie"@en ;
-    sh:name          "definitie"@en ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "definitie"@nl ;
+    sh:name          "definitie"@nl ;
+    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" "en" ) ;
     sh:maxCount      2 ;
@@ -250,10 +239,10 @@ omg_ps:definition
 
 omg_ps:note
     a                sh:PropertyShape ;
-    rdfs:label       "note"@en ;
-    sh:name          "note"@en ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "note"@nl ;
+    sh:name          "note"@nl ;
+    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" "en" ) ;
     sh:nodeKind      sh:Literal ;
@@ -261,10 +250,10 @@ omg_ps:note
 
 omg_ps:prefLabel
     a                sh:PropertyShape ;
-    rdfs:label       "voorkeurslabel"@en ;
-    sh:name          "voorkeurslabel"@en ;
-    sh:description   "Het voorkeurslabel in de Nederlandse taal. Slechts 1 voorkeurslabel is toegelaten."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "voorkeurslabel"@nl ;
+    sh:name          "voorkeurslabel"@nl ;
+    sh:description   "Het voorkeurslabel in de Nederlandse taal. Slechts 1 voorkeurslabel is toegelaten."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" ) ;
     sh:maxCount      1 ;
@@ -275,10 +264,10 @@ omg_ps:prefLabel
 
 omg_ps:conceptscheme_prefLabel
     a                sh:PropertyShape ;
-    rdfs:label       "voorkeurslabel"@en ;
-    sh:name          "voorkeurslabel"@en ;
-    sh:description   "Het voorkeurslabel."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "voorkeurslabel"@nl ;
+    sh:name          "voorkeurslabel"@nl ;
+    sh:description   "Het voorkeurslabel."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "en" "nl" ) ;
     sh:uniqueLang true ;
@@ -289,10 +278,10 @@ omg_ps:conceptscheme_prefLabel
 
 omg_ps:inScheme
     a                sh:PropertyShape ;
-    rdfs:label       "is in schema"@en ;
-    sh:name          "is in schema"@en ;
-    sh:description   "Drukt de relatie uit tussen een 'resource' en het schema dat het bevat."@en ;
-    rdfs:isDefinedBy omg_ont:luchtzuiveringssysteem-ap-constraints, omg_voc:luchtzuiveringssysteem-ap-constraints ;
+    rdfs:label       "is in schema"@nl ;
+    sh:name          "is in schema"@nl ;
+    sh:description   "Drukt de relatie uit tussen een 'resource' en het schema dat het bevat."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
     sh:class         skos:ConceptScheme ;
     sh:maxCount      1 ;
     sh:minCount      1 ;
