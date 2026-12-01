@@ -395,7 +395,7 @@
         "type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
         ],
-        "definition": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes. ",
+        "definition": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
         "hasTopConcept": [
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/10",
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/20",
@@ -404,7 +404,7 @@
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/50",
             "https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/60"
         ],
-        "note": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes. ",
+        "note": "This code list contains an overview of the Flemish land use categories used in the context of the European LULUCF Regulation regarding the reporting of greenhouse gas storage and emissions related to land use changes.",
         "prefLabel": "LULUCF land use categories"
     }
 ]
