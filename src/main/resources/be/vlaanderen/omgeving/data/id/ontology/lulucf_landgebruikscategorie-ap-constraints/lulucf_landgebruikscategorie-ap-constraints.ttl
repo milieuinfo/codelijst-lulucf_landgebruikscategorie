@@ -16,7 +16,8 @@
 @prefix ons:           <https://data.omgeving.vlaanderen.be/id/nodeshape/> .
 @prefix schema:        <http://schema.org/> .
 @prefix foaf:          <http://xmlns.com/foaf/0.1/> .
-@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix dcat:          <http://www.w3.org/ns/dcat#> .
+@prefix lulucf:        <https://data.omgeving.vlaanderen.be/id/concept/lulucf_landgebruikscategorie/> .
 
 omg_ont:lulucf_landgebruikscategorie-ap-constraints
     a               owl:Ontology ;
@@ -49,17 +50,20 @@ omg_ag_cl:creator
     foaf:mbox <mailto:geert.vanhaute@vlaanderen.be>.
 
 # Node Shapes
+
 ons:schema
     a                sh:NodeShape ;
     rdfs:label       "conceptschema van LULUCF landgebruikscategorieën"@nl ;
     sh:name          "conceptschema van LULUCF landgebruikscategorieën"@nl ;
-    sh:description   "Het schema waarbinnen de LULUCF landgebruikscategorieën gedefinieerd zijn"@nl ;
+    sh:description   "Het schema waarbinnen de LULUCF landgebruikscategorieën gedefinieerd zijn. Er is precies één conceptschema, met een vaste IRI."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:property      omg_ps:conceptscheme_prefLabel, omg_ps:schema_hasTopConcept,
-                     omg_ps:definition, omg_ps:rdf_type;
-
-    sh:targetClass   skos:ConceptScheme .
-
+    sh:targetClass   skos:ConceptScheme ;
+    sh:nodeKind      sh:IRI ;
+    sh:in            ( lulucf:lulucf_landgebruikscategorie ) ;
+    sh:closed        true ;
+    sh:property      omg_ps:rdf_type, omg_ps:prefLabel, omg_ps:schema_definition,
+                     omg_ps:note, omg_ps:schema_hasTopConcept,
+                     omg_ps:schema_hasTopConcept_inverse .
 
 
 ons:collection
@@ -68,27 +72,67 @@ ons:collection
     sh:name          "verzameling"@nl ;
     sh:description   "Verzamelingen bundelen landgebruikscategorieën met gelijkaardige eigenschappen."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:property      omg_ps:prefLabel, omg_ps:collection_member,
-                     omg_ps:inScheme, omg_ps:rdf_type;
-
-    sh:targetClass   skos:Collection .
-
+    sh:targetClass   skos:Collection ;
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/collection/lulucf_landgebruikscategorie/[A-Za-z0-9_-]+$" ;
+    sh:closed        true ;
+    sh:property      omg_ps:rdf_type, omg_ps:prefLabel, omg_ps:collection_member,
+                     omg_ps:inScheme .
 
 
 ons:lulucf_landgebruikscategorie
     a                sh:NodeShape ;
     rdfs:label       "LULUCF landgebruikscategorie"@nl ;
     sh:name          "LULUCF landgebruikscategorie"@nl ;
-    sh:description   "Een categorie van landgebruik zoals gebruikt in de rapportering onder de Europese LULUCF-verordening."@nl ;
-    rdfs:comment     ""@nl ;
+    sh:description   "Een categorie van landgebruik zoals gebruikt in de rapportering onder de Europese LULUCF-verordening. Een landgebruikscategorie is ofwel een hoofdcategorie (topconcept, notatie X0), ofwel een subcategorie (notatie XY, Y > 0) met precies één hoofdcategorie als breder concept. De hiërarchie telt dus precies twee niveaus."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:property      omg_ps:notation, omg_ps:inScheme,
-                     omg_ps:references, omg_ps:definition,
-                     omg_ps:prefLabel, omg_ps:theme,
-                      omg_ps:topConceptOf, omg_ps:altLabel,
-                     omg_ps:rdf_type, omg_ps:note ;
+    sh:targetClass   skos:Concept ;
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/lulucf_landgebruikscategorie/[1-9][0-9]$" ;
+    sh:closed        true ;
+    sh:property      omg_ps:rdf_type, omg_ps:inScheme, omg_ps:notation,
+                     omg_ps:prefLabel, omg_ps:definition, omg_ps:note,
+                     omg_ps:topConceptOf, omg_ps:broader, omg_ps:broaderTransitive,
+                     omg_ps:narrower, omg_ps:narrower_inverse, omg_ps:narrowerTransitive,
+                     omg_ps:semanticRelation ;
+    # een definitie is optioneel, maar als ze er is, dan in het Nederlands én het Engels
+    sh:or            ( [ sh:path skos:definition ; sh:maxCount 0 ]
+                       [ sh:path skos:definition ; sh:minCount 2 ] ) ;
+    # precies één van beide: hoofdcategorie of subcategorie
+    sh:xone          ( ons:hoofdcategorie ons:subcategorie ) .
 
-    sh:targetClass   skos:Concept .
+
+ons:hoofdcategorie
+    a                sh:NodeShape ;
+    rdfs:label       "LULUCF hoofdcategorie"@nl ;
+    sh:name          "LULUCF hoofdcategorie"@nl ;
+    sh:description   "Een topconcept van het schema: notatie X0, geen breder concept, en de semantische relaties zijn precies de specifiekere concepten."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:pattern       "/[1-9]0$" ;
+    sh:property      omg_ps:hoofdcategorie_topConceptOf, omg_ps:hoofdcategorie_hasTopConcept_inverse,
+                     omg_ps:hoofdcategorie_notation, omg_ps:hoofdcategorie_broader,
+                     omg_ps:hoofdcategorie_semanticRelation .
+
+
+ons:subcategorie
+    a                sh:NodeShape ;
+    rdfs:label       "LULUCF subcategorie"@nl ;
+    sh:name          "LULUCF subcategorie"@nl ;
+    sh:description   "Een specifieker concept: notatie XY (Y > 0), geen topconcept, precies één breder concept dat zelf een topconcept is, geen specifiekere concepten, en de semantische relatie is precies het bredere concept."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:pattern       "/[1-9][1-9]$" ;
+    sh:property      omg_ps:subcategorie_topConceptOf, omg_ps:subcategorie_hasTopConcept_inverse,
+                     omg_ps:subcategorie_notation, omg_ps:subcategorie_broader,
+                     omg_ps:subcategorie_narrower, omg_ps:subcategorie_semanticRelation .
+
+
+ons:topconcept
+    a                sh:NodeShape ;
+    rdfs:label       "topconcept"@nl ;
+    sh:name          "topconcept"@nl ;
+    sh:description   "Een concept dat topconcept is van het schema van de LULUCF landgebruikscategorieën."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:property      omg_ps:hoofdcategorie_topConceptOf .
 
 
 
@@ -98,12 +142,157 @@ omg_ps:rdf_type
     a                sh:PropertyShape ;
     rdfs:label       "rdf type"@nl ;
     sh:name          "rdf type"@nl ;
-    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is."@nl ;
+    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is. Elke bron heeft precies één type: skos:Concept, skos:ConceptScheme of skos:Collection."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-
+    sh:in            ( skos:Concept skos:ConceptScheme skos:Collection ) ;
     sh:minCount      1 ;
+    sh:maxCount      1 ;
     sh:nodeKind      sh:IRI ;
     sh:path          rdf:type .
+
+
+omg_ps:inScheme
+    a                sh:PropertyShape ;
+    rdfs:label       "is in schema"@nl ;
+    sh:name          "is in schema"@nl ;
+    sh:description   "Drukt de relatie uit tussen een 'resource' en het schema dat het bevat. Dit is altijd het schema van de LULUCF landgebruikscategorieën."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:hasValue      lulucf:lulucf_landgebruikscategorie ;
+    sh:class         skos:ConceptScheme ;
+    sh:maxCount      1 ;
+    sh:minCount      1 ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          skos:inScheme .
+
+
+omg_ps:notation
+    a                sh:PropertyShape ;
+    rdfs:label       "notatie"@nl ;
+    sh:name          "notatie"@nl ;
+    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks van twee cijfers zoals \"10\" of \"21\" die wordt gebruikt om een landgebruikscategorie op unieke wijze te identificeren binnen de context van dit schema. Elke landgebruikscategorie heeft precies één notatie."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:datatype      xsd:string ;
+    sh:pattern       "^[1-9][0-9]$" ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:nodeKind      sh:Literal ;
+    sh:property      omg_ps:unique_notation ;
+    sh:path          skos:notation .
+
+
+omg_ps:unique_notation
+    a                  sh:PropertyShape ;
+    rdfs:label         "unieke notatie"@nl ;
+    sh:name            "unieke notatie"@nl ;
+    sh:description     "Een notatie is uniek voor een landgebruikscategorie, ttz. vanuit 1 notatie kan slechts naar 1 landgebruikscategorie worden verwezen."@nl ;
+    rdfs:isDefinedBy   omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:nodeKind        sh:IRI ;
+    sh:targetObjectsOf skos:notation ;
+    sh:path            [ sh:inversePath skos:notation ] ;
+    sh:minCount        1 ;
+    sh:maxCount        1 .
+
+
+omg_ps:prefLabel
+    a                sh:PropertyShape ;
+    rdfs:label       "voorkeurslabel"@nl ;
+    sh:name          "voorkeurslabel"@nl ;
+    sh:description   "Het voorkeurslabel, verplicht in het Nederlands én in het Engels; precies 1 voorkeurslabel per taal, zonder witruimte vooraan of achteraan. Een voorkeurslabel wordt (per taal) maar door één bron gebruikt."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" "en" ) ;
+    sh:uniqueLang    true ;
+    sh:minCount      2 ;
+    sh:maxCount      2 ;
+    sh:minLength     1 ;
+    sh:pattern       "^\\S(.*\\S)?$" ;
+    sh:nodeKind      sh:Literal ;
+    sh:property      omg_ps:unique_prefLabel ;
+    sh:path          skos:prefLabel .
+
+
+omg_ps:unique_prefLabel
+    a                  sh:PropertyShape ;
+    rdfs:label         "uniek voorkeurslabel"@nl ;
+    sh:name            "uniek voorkeurslabel"@nl ;
+    sh:description     "Een voorkeurslabel (in een bepaalde taal) identificeert precies één bron."@nl ;
+    rdfs:isDefinedBy   omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:nodeKind        sh:IRI ;
+    sh:targetObjectsOf skos:prefLabel ;
+    sh:path            [ sh:inversePath skos:prefLabel ] ;
+    sh:minCount        1 ;
+    sh:maxCount        1 .
+
+
+omg_ps:definition
+    a                sh:PropertyShape ;
+    rdfs:label       "definitie"@nl ;
+    sh:name          "definitie"@nl ;
+    sh:description   "Een uitspraak over de betekenis van het concept, in het Nederlands en het Engels. Maximaal 1 definitie per taal."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" "en" ) ;
+    sh:uniqueLang    true ;
+    sh:maxCount      2 ;
+    sh:minLength     1 ;
+    sh:pattern       "^\\S(.*\\S)?$" ;
+    sh:nodeKind      sh:Literal ;
+    sh:path          skos:definition .
+
+
+omg_ps:schema_definition
+    a                sh:PropertyShape ;
+    rdfs:label       "definitie van het schema"@nl ;
+    sh:name          "definitie van het schema"@nl ;
+    sh:description   "Een uitspraak over de betekenis van het schema, verplicht in het Nederlands én in het Engels. Precies 1 definitie per taal."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" "en" ) ;
+    sh:uniqueLang    true ;
+    sh:minCount      2 ;
+    sh:maxCount      2 ;
+    sh:minLength     1 ;
+    sh:pattern       "^\\S(.*\\S)?$" ;
+    sh:nodeKind      sh:Literal ;
+    sh:path          skos:definition .
+
+
+omg_ps:note
+    a                sh:PropertyShape ;
+    rdfs:label       "note"@nl ;
+    sh:name          "note"@nl ;
+    sh:description   "Een uitspraak over de betekenis van het concept of het schema. De notities worden afgeleid uit de definities (skos:definition is een subproperty van skos:note) en zijn er dus precies gelijk aan."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" "en" ) ;
+    sh:uniqueLang    true ;
+    sh:maxCount      2 ;
+    sh:equals        skos:definition ;
+    sh:nodeKind      sh:Literal ;
+    sh:path          skos:note .
+
+
+omg_ps:schema_hasTopConcept
+    a                sh:PropertyShape ;
+    rdfs:label       "heeft topconcept"@nl ;
+    sh:name          "heeft topconcept"@nl ;
+    sh:description   "Verbindt een conceptschema met een concept dat bovenaan in een 'broader/narrower' hierarchie staat en voorziet aldus een ingang tot die hierarchie. Elk topconcept is zelf topconcept van dit schema."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:class         skos:Concept ;
+    sh:node          ons:topconcept ;
+    sh:minCount      1 ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          skos:hasTopConcept .
+
+
+omg_ps:schema_hasTopConcept_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "is topconcept van (invers)"@nl ;
+    sh:name          "is topconcept van (invers)"@nl ;
+    sh:description   "De concepten die naar het schema verwijzen met skos:topConceptOf zijn precies de topconcepten van het schema (skos:hasTopConcept)."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:equals        skos:hasTopConcept ;
+    sh:path          [ sh:inversePath skos:topConceptOf ] .
 
 
 omg_ps:topConceptOf
@@ -112,52 +301,81 @@ omg_ps:topConceptOf
     sh:name          "topconcept van"@nl ;
     sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:in            ( lulucf:lulucf_landgebruikscategorie ) ;
     sh:class         skos:ConceptScheme ;
     sh:maxCount      1 ;
     sh:nodeKind      sh:IRI ;
     sh:path          skos:topConceptOf .
 
 
-omg_ps:theme
-        a                sh:PropertyShape ;
-    rdfs:label       "thema"@nl ;
-    sh:name          "thema"@nl ;
-    sh:description   "De relatie naar een europees thema"@nl ;
-    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          dcat:theme .
-
-#omg_ps:narrower
-#    a                sh:PropertyShape ;
-#    rdfs:label       "specifieker concept"@nl ;
-#    sh:name          "specifieker concept"@nl ;
-#    sh:description   "De relatie tussen een concept en een nauwer, specifieker concept binnen hetzelfde schema."@nl ;
-#    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-#    sh:class         skos:Concept ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:narrower .
-
-#omg_ps:broader
-#    a                sh:PropertyShape ;
-#    rdfs:label       "breder concept"@nl ;
-#    sh:name          "breder concept"@nl ;
-#    sh:description   "De relatie tussen een concept en een breder, minder specifiek concept binnen hetzelfde schema."@nl ;
-#    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-#    sh:class         skos:Concept ;
-#    sh:maxCount      1 ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:broader .
-
-omg_ps:altLabel
+omg_ps:broader
     a                sh:PropertyShape ;
-    rdfs:label       "alternatief label"@nl ;
-    sh:name          "alternatief label"@nl ;
-    sh:description   "Een alternatief lexicaal label voor een bepaalde bron."@nl ;
+    rdfs:label       "breder concept"@nl ;
+    sh:name          "breder concept"@nl ;
+    sh:description   "De relatie tussen een concept en een breder, minder specifiek concept binnen hetzelfde schema. Een concept heeft hoogstens één breder concept."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:altLabel .
+    sh:class         skos:Concept ;
+    sh:maxCount      1 ;
+    sh:nodeKind      sh:IRI ;
+    sh:disjoint      skos:narrower ;
+    sh:path          skos:broader .
+
+
+omg_ps:broaderTransitive
+    a                sh:PropertyShape ;
+    rdfs:label       "transitief breder concept"@nl ;
+    sh:name          "transitief breder concept"@nl ;
+    sh:description   "De transitieve afsluiting van skos:broader. Omdat de hiërarchie maar twee niveaus telt, is ze precies gelijk aan skos:broader."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:class         skos:Concept ;
+    sh:nodeKind      sh:IRI ;
+    sh:equals        skos:broader ;
+    sh:path          skos:broaderTransitive .
+
+
+omg_ps:narrower
+    a                sh:PropertyShape ;
+    rdfs:label       "specifieker concept"@nl ;
+    sh:name          "specifieker concept"@nl ;
+    sh:description   "De relatie tussen een concept en een nauwer, specifieker concept binnen hetzelfde schema."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:class         skos:Concept ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          skos:narrower .
+
+
+omg_ps:narrower_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "specifieker concept (invers)"@nl ;
+    sh:name          "specifieker concept (invers)"@nl ;
+    sh:description   "skos:narrower en skos:broader zijn elkaars inverse: de concepten die met skos:broader naar dit concept verwijzen zijn precies de specifiekere concepten van dit concept."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:equals        skos:narrower ;
+    sh:path          [ sh:inversePath skos:broader ] .
+
+
+omg_ps:narrowerTransitive
+    a                sh:PropertyShape ;
+    rdfs:label       "transitief specifieker concept"@nl ;
+    sh:name          "transitief specifieker concept"@nl ;
+    sh:description   "De transitieve afsluiting van skos:narrower. Omdat de hiërarchie maar twee niveaus telt, is ze precies gelijk aan skos:narrower."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:class         skos:Concept ;
+    sh:nodeKind      sh:IRI ;
+    sh:equals        skos:narrower ;
+    sh:path          skos:narrowerTransitive .
+
+
+omg_ps:semanticRelation
+    a                sh:PropertyShape ;
+    rdfs:label       "semantische relatie"@nl ;
+    sh:name          "semantische relatie"@nl ;
+    sh:description   "Een semantische relatie tussen twee concepten, afgeleid uit de bredere en specifiekere concepten."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:class         skos:Concept ;
+    sh:nodeKind      sh:IRI ;
+    sh:path          skos:semanticRelation .
+
 
 omg_ps:collection_member
     a                sh:PropertyShape ;
@@ -171,123 +389,123 @@ omg_ps:collection_member
     sh:path          skos:member .
 
 
+# Property Shapes voor hoofdcategorieën (topconcepten)
 
-#omg_ps:exactMatch
-#    a                sh:PropertyShape ;
-#    rdfs:label       "heeft exacte overeenkomst"@nl ;
-#    sh:name          "heeft exacte overeenkomst"@nl ;
-#    sh:description   "skos:exactMatch wordt gebruikt om twee concepten te koppelen, wat aangeeft dat er een hoge mate van vertrouwen bestaat dat de concepten onderling uitwisselbaar kunnen worden gebruikt in een breed scala aan toepassingen voor het ophalen van informatie. skos:exactMatch is een transitieve eigenschap en is een subeigenschap van skos:closeMatch"@nl ;
-#    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:exactMatch .
-
-omg_ps:notation
+omg_ps:hoofdcategorie_topConceptOf
     a                sh:PropertyShape ;
-    rdfs:label       "notatie"@nl ;
-    sh:name          "notatie"@nl ;
-    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens zoals \"10\" of \"21\" die wordt gebruikt om een landgebruikscategorie op unieke wijze te identificeren binnen de context van dit schema."@nl ;
+    rdfs:label       "topconcept van (hoofdcategorie)"@nl ;
+    sh:name          "topconcept van (hoofdcategorie)"@nl ;
+    sh:description   "Een hoofdcategorie is topconcept van het schema van de LULUCF landgebruikscategorieën."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:datatype      xsd:string ;
-    sh:nodeKind      sh:Literal ;
-    sh:property      omg_ps:unique_notation ;
+    sh:hasValue      lulucf:lulucf_landgebruikscategorie ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:path          skos:topConceptOf .
+
+
+omg_ps:hoofdcategorie_hasTopConcept_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "heeft topconcept (invers, hoofdcategorie)"@nl ;
+    sh:name          "heeft topconcept (invers, hoofdcategorie)"@nl ;
+    sh:description   "Het schema vermeldt de hoofdcategorie als topconcept (skos:hasTopConcept)."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:hasValue      lulucf:lulucf_landgebruikscategorie ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:path          [ sh:inversePath skos:hasTopConcept ] .
+
+
+omg_ps:hoofdcategorie_notation
+    a                sh:PropertyShape ;
+    rdfs:label       "notatie (hoofdcategorie)"@nl ;
+    sh:name          "notatie (hoofdcategorie)"@nl ;
+    sh:description   "De notatie van een hoofdcategorie eindigt op 0, bv. \"10\"."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:pattern       "^[1-9]0$" ;
+    sh:minCount      1 ;
     sh:path          skos:notation .
 
-omg_ps:unique_notation
-    a                  sh:PropertyShape ;
-    rdfs:label         "unieke notatie"@nl ;
-    sh:name            "unieke notatie"@nl ;
-    sh:description     "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens zoals \"10\" of \"21\" die wordt gebruikt om een landgebruikscategorie op unieke wijze te identificeren binnen de context van dit schema. Er kan vanuit verschillende classificatiesystemen, met meerdere notaties verwezen worden naar een landgebruikscategorie, maar een notatie is uniek voor een landgebruikscategorie, ttz. vanuit 1 notatie kan slechts naar 1 landgebruikscategorie worden verwezen."@nl ;
-    rdfs:isDefinedBy   omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:nodeKind        sh:IRI ;
-    sh:targetObjectsOf skos:notation ;
-    sh:path            [ sh:inversePath skos:notation ] ;
-    sh:minCount        1 ;
-    sh:maxCount        1 .
 
-omg_ps:schema_hasTopConcept
+omg_ps:hoofdcategorie_broader
     a                sh:PropertyShape ;
-    rdfs:label       "heeft topconcept"@nl ;
-    sh:name          "heeft topconcept"@nl ;
-    sh:description   "Verbindt een conceptschema met een concept dat bovenaan in een 'broader/narrower' hierarchie staat en voorziet aldus een ingang tot die hierarchie."@nl ;
+    rdfs:label       "breder concept (hoofdcategorie)"@nl ;
+    sh:name          "breder concept (hoofdcategorie)"@nl ;
+    sh:description   "Een hoofdcategorie heeft geen breder concept."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:class         skos:Concept ; #dbo:ChemicalCompound, dbo:ChemicalSubstance,
+    sh:maxCount      0 ;
+    sh:path          skos:broader .
+
+
+omg_ps:hoofdcategorie_semanticRelation
+    a                sh:PropertyShape ;
+    rdfs:label       "semantische relatie (hoofdcategorie)"@nl ;
+    sh:name          "semantische relatie (hoofdcategorie)"@nl ;
+    sh:description   "De semantische relaties van een hoofdcategorie zijn precies haar specifiekere concepten."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:equals        skos:narrower ;
+    sh:path          skos:semanticRelation .
+
+
+# Property Shapes voor subcategorieën
+
+omg_ps:subcategorie_topConceptOf
+    a                sh:PropertyShape ;
+    rdfs:label       "topconcept van (subcategorie)"@nl ;
+    sh:name          "topconcept van (subcategorie)"@nl ;
+    sh:description   "Een subcategorie is geen topconcept."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:maxCount      0 ;
+    sh:path          skos:topConceptOf .
+
+
+omg_ps:subcategorie_hasTopConcept_inverse
+    a                sh:PropertyShape ;
+    rdfs:label       "heeft topconcept (invers, subcategorie)"@nl ;
+    sh:name          "heeft topconcept (invers, subcategorie)"@nl ;
+    sh:description   "Geen enkel schema vermeldt een subcategorie als topconcept."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:maxCount      0 ;
+    sh:path          [ sh:inversePath skos:hasTopConcept ] .
+
+
+omg_ps:subcategorie_notation
+    a                sh:PropertyShape ;
+    rdfs:label       "notatie (subcategorie)"@nl ;
+    sh:name          "notatie (subcategorie)"@nl ;
+    sh:description   "De notatie van een subcategorie eindigt niet op 0, bv. \"21\"."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:pattern       "^[1-9][1-9]$" ;
     sh:minCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:hasTopConcept .
+    sh:path          skos:notation .
 
 
-omg_ps:references
+omg_ps:subcategorie_broader
     a                sh:PropertyShape ;
-    rdfs:label       "wordt vermeld in"@nl ;
-    sh:name          "wordt vermeld in"@nl ;
-    sh:description   "Binnen dit schema wordt dct:references gebruikt om te verwijzen naar bronnen die betrekking hebben op de landgebruikscategorie."@nl ;
+    rdfs:label       "breder concept (subcategorie)"@nl ;
+    sh:name          "breder concept (subcategorie)"@nl ;
+    sh:description   "Een subcategorie heeft precies één breder concept, en dat is een hoofdcategorie (topconcept)."@nl ;
     rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          dct:references .
-
-omg_ps:definition
-    a                sh:PropertyShape ;
-    rdfs:label       "definitie"@nl ;
-    sh:name          "definitie"@nl ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema, in het Nederlands en/of het Engels. Maximaal 1 definitie per taal."@nl ;
-    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:uniqueLang    true ;
-    sh:maxCount      2 ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:definition .
-
-omg_ps:note
-    a                sh:PropertyShape ;
-    rdfs:label       "note"@nl ;
-    sh:name          "note"@nl ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@nl ;
-    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:note .
-
-omg_ps:prefLabel
-    a                sh:PropertyShape ;
-    rdfs:label       "voorkeurslabel"@nl ;
-    sh:name          "voorkeurslabel"@nl ;
-    sh:description   "Het voorkeurslabel in het Nederlands en optioneel in het Engels. Een Nederlands voorkeurslabel is verplicht; maximaal 1 voorkeurslabel per taal."@nl ;
-    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:uniqueLang    true ;
-    sh:qualifiedValueShape [ sh:languageIn ( "nl" ) ] ;
-    sh:qualifiedMinCount 1 ;
-    sh:maxCount      2 ;
+    sh:node          ons:topconcept ;
     sh:minCount      1 ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:prefLabel .
-
-
-omg_ps:conceptscheme_prefLabel
-    a                sh:PropertyShape ;
-    rdfs:label       "voorkeurslabel"@nl ;
-    sh:name          "voorkeurslabel"@nl ;
-    sh:description   "Het voorkeurslabel."@nl ;
-    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:datatype      rdf:langString ;
-    sh:languageIn    ( "en" "nl" ) ;
-    sh:uniqueLang true ;
-    sh:maxCount      2 ;
-    sh:minCount      1 ;
-    sh:nodeKind      sh:Literal ;
-    sh:path          skos:prefLabel .
-
-omg_ps:inScheme
-    a                sh:PropertyShape ;
-    rdfs:label       "is in schema"@nl ;
-    sh:name          "is in schema"@nl ;
-    sh:description   "Drukt de relatie uit tussen een 'resource' en het schema dat het bevat."@nl ;
-    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
-    sh:class         skos:ConceptScheme ;
     sh:maxCount      1 ;
-    sh:minCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:inScheme .
+    sh:path          skos:broader .
+
+
+omg_ps:subcategorie_narrower
+    a                sh:PropertyShape ;
+    rdfs:label       "specifieker concept (subcategorie)"@nl ;
+    sh:name          "specifieker concept (subcategorie)"@nl ;
+    sh:description   "Een subcategorie heeft geen specifiekere concepten."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:maxCount      0 ;
+    sh:path          skos:narrower .
+
+
+omg_ps:subcategorie_semanticRelation
+    a                sh:PropertyShape ;
+    rdfs:label       "semantische relatie (subcategorie)"@nl ;
+    sh:name          "semantische relatie (subcategorie)"@nl ;
+    sh:description   "De semantische relatie van een subcategorie is precies haar bredere concept."@nl ;
+    rdfs:isDefinedBy omg_ont:lulucf_landgebruikscategorie-ap-constraints, omg_voc:lulucf_landgebruikscategorie-ap-constraints ;
+    sh:equals        skos:broader ;
+    sh:path          skos:semanticRelation .
